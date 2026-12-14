@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>MountainWatch</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--bg:#0b1220;--card:#111c2e;--card2:#16233a;--line:#233350;--txt:#e8effb;--mut:#9fb2cc;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--acc:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--txt);padding:12px;max-width:900px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+h1{font-size:1.1rem}h1 span{color:var(--acc)}
+.pill{font-size:.7rem;padding:5px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.banner{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.banner[data-l="warn"]{border-color:var(--warn);background:rgba(245,158,11,.1)}
+.banner[data-l="bad"]{border-color:var(--bad);background:rgba(239,68,68,.12)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card[data-l="bad"]{border-color:var(--bad)}.card[data-l="warn"]{border-color:var(--warn)}
+.lbl{font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.val{font-size:1.6rem;font-weight:700;margin:4px 0}
+.bar{height:6px;background:var(--card2);border-radius:9px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--acc);transition:.3s}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-weight:600;font-size:.78rem;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#03202f}
+#map{height:220px;border-radius:10px;border:1px solid var(--line);margin-top:10px;background:var(--card2)}
+.feed{display:flex;flex-direction:column;gap:6px;font-size:.78rem}
+.feed div{padding:8px 10px;border-radius:8px;background:var(--card2);border-left:3px solid var(--ok)}
+.feed div[data-s="warn"]{border-color:var(--warn)}.feed div[data-s="bad"]{border-color:var(--bad)}
+small{color:var(--mut);font-size:.72rem}
+#alarm{position:fixed;inset:0;background:rgba(15,10,10,.93);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999;text-align:center}
+#alarm.on{display:flex}
+#alarm .box{background:var(--card);border:2px solid var(--bad);border-radius:18px;padding:24px;max-width:360px}
+#alarm h2{color:var(--bad);margin-bottom:8px}
+.pin{width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏔️ Mountain<span>Watch</span></h1>
+  <div class="row">
+    <span class="pill" id="src">Simulated</span>
+    <span class="pill" id="gps">GPS…</span>
+  </div>
+</header>
+
+<div class="banner" id="banner" data-l="ok">
+  <span id="bIco">✅</span>
+  <div><b id="bTitle">All systems normal</b><br><small id="bSub">Monitoring 4 sensors</small></div>
+</div>
+
+<div class="grid">
+  <div class="card" id="c-o2"><div class="lbl">🫁 Oxygen</div><div class="val"><span id="v-o2">--</span><small>%</small></div><div class="bar"><i id="b-o2"></i></div></div>
+  <div class="card" id="c-quake"><div class="lbl">🌋 Earthquake</div><div class="val"><span id="v-quake">--</span><small>g</small></div><div class="bar"><i id="b-quake"></i></div></div>
+  <div class="card" id="c-tilt"><div class="lbl">⛰️ Landslide tilt</div><div class="val"><span id="v-tilt">--</span><small>°</small></div><div class="bar"><i id="b-tilt"></i></div></div>
+  <div class="card" id="c-flood"><div class="lbl">🌊 Flood level</div><div class="val"><span id="v-flood">--</span><small>cm</small></div><div class="bar"><i id="b-flood"></i></div></div>
+</div>
+
+<div class="panel">
+  <b style="font-size:.85rem">📍 Location &amp; Map</b>
+  <div style="margin-top:6px;font-size:.78rem">Lat: <b id="lat">--</b> · Lng: <b id="lng">--</b> · Alt: <b id="alt">--</b></div>
+  <div id="map"></div>
+</div>
+
+<div class="panel">
+  <b style="font-size:.85rem">🔔 Alerts</b>
+  <div class="feed" id="feed" style="margin-top:8px"><small>No active alerts.</small></div>
+</div>
+
+<div class="panel">
+  <b style="font-size:.85rem">🎬 Demo &amp; Export</b>
+  <div class="row" style="margin-top:8px">
+    <button onclick="scenario('quake')">🌋 Earthquake</button>
+    <button onclick="scenario('landslide')">⛰️ Landslide</button>
+    <button onclick="scenario('flood')">🌊 Flood</button>
+    <button onclick="scenario('lowo2')">🫁 Low O₂</button>
+    <button class="p" onclick="resetNormal()">↺ Reset</button>
+    <button class="p" id="exp">⬇ Export CSV</button>
+  </div>
+</div>
+
+<div id="alarm"><div class="box">
+  <h2 id="aTitle">ALERT</h2>
+  <p id="aMsg" style="margin-bottom:16px;font-size:.85rem"></p>
+  <button class="p" onclick="dismiss()">Dismiss</button>
+</div></div>
+
+<script>
+const S={o2:20.9,quake:0.02,tilt:1,flood:20};
+const T={o2:{w:19.5,b:18},quake:{w:.15,b:.35},tilt:{w:5,b:10},flood:{w:60,b:90}};
+const R={o2:[15,25],quake:[0,.5],tilt:[0,15],flood:[0,120]};
+const $=i=>document.getElementById(i);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lv=(v,t)=>v>=t.b?'bad':v>=t.w?'warn':'ok';
+let loc={lat:null,lng:null,alt:null},map,pinLayer,posMark,simT,scenT,log=[],alarmOn=false;
+
+function render(){
+  [['o2',S.o2,T.o2],['quake',S.quake,T.quake],['tilt',S.tilt,T.tilt],['flood',S.flood,T.flood]].forEach(([k,v,t])=>{
+    const l=lv(v,t),p=cl((v-R[k][0])/(R[k][1]-R[k][0]),0,1)*100;
+    $('v-'+k).textContent=v.toFixed(k==='tilt'?1:k==='flood'?0:2);
+    $('b-'+k).style.width=p+'%';
+    $('c-'+k).dataset.l=l;
+  });
+  const all=[lv(S.o2,T.o2),lv(S.quake,T.quake),lv(S.tilt,T.tilt),lv(S.flood,T.flood)];
+  const w=all.includes('bad')?'bad':all.includes('warn')?'warn':'ok';
+  $('banner').dataset.l=w;
+  $('bIco').textContent=w==='bad'?'🚨':w==='warn'?'⚠️':'✅';
+  $('bTitle').textContent=w==='bad'?'CRITICAL ALERT':w==='warn'?'Advisory active':'All systems normal';
+  $('bSub').textContent=w==='ok'?'Monitoring 4 sensors':'Follow safety guidance';
+  const a=[];
+  if(S.o2<T.o2.b)a.push(['bad','Oxygen critical: '+S.o2.toFixed(1)+'%']);
+  if(S.quake>=T.quake.b)a.push(['bad','Earthquake: '+S.quake.toFixed(2)+' g']);
+  if(S.tilt>=T.tilt.b)a.push(['bad','Landslide risk: '+S.tilt.toFixed(1)+'°']);
+  if(S.flood>=T.flood.b)a.push(['bad','Flood warning: '+S.flood.toFixed(0)+' cm']);
+  $('feed').innerHTML=a.length?a.map(x=>`<div data-s="${x[0]}">${x[1]}</div>`).join(''):'<small>No active alerts.</small>';
+  if(a.length&&!alarmOn){alarmOn=true;$('aTitle').textContent=a[0][1];$('aMsg').textContent='Move to a safe location immediately.';$('alarm').classList.add('on');dropPin(a[0][1],'#ef4444');}
+}
+function dismiss(){alarmOn=false;$('alarm').classList.remove('on')}
+
+function ingest(r){
+  S.o2=cl(r.o2??S.o2,0,30);S.quake=cl(r.quake??S.quake,0,5);
+  S.tilt=cl(r.tilt??S.tilt,0,90);S.flood=cl(r.flood??S.flood,0,500);
+  log.push([Date.now(),S.o2,S.quake,S.tilt,S.flood,loc.lat,loc.lng,loc.alt]);
+  if(log.length>5000)log.shift();
+  render();
+}
+
+function sim(){clearInterval(simT);clearInterval(scenT);$('src').textContent='Simulated';
+  simT=setInterval(()=>ingest({o2:20.9-Math.random()*.6,quake:Math.random()<.03?.2+Math.random()*.3:Math.random()*.05,tilt:1+Math.random()*1.5,flood:20+Math.random()*8}),1000);
+}
+function scenario(type){clearInterval(simT);clearInterval(scenT);let s=0;
+  scenT=setInterval(()=>{s++;
+    if(type==='quake')ingest({o2:20.5,quake:.2+Math.random()*.35,tilt:2+s*.4,flood:25});
+    if(type==='landslide')ingest({o2:20.5,quake:.05,tilt:6+s*1.2,flood:30});
+    if(type==='flood')ingest({o2:20.5,quake:.02,tilt:1,flood:60+s*4});
+    if(type==='lowo2')ingest({o2:Math.max(15,20.5-s*.4),quake:.02,tilt:1,flood:20});
+    if(s>8){clearInterval(scenT);scenT=null}
+  },500);
+}
+function resetNormal(){clearInterval(simT);clearInterval(scenT);dismiss();ingest({o2:20.9,quake:.02,tilt:1,flood:20});sim();}
+
+function initMap(){if(typeof L==='undefined'||map)return;map=L.map('map').setView([20.59,78.96],4);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(map);
+  pinLayer=L.layerGroup().addTo(map);
+}
+function initGPS(){if(!navigator.geolocation)return $('gps').textContent='No GPS';
+  navigator.geolocation.watchPosition(p=>{
+    loc={lat:p.coords.latitude,lng:p.coords.longitude,alt:p.coords.altitude};
+    $('lat').textContent=loc.lat.toFixed(5);$('lng').textContent=loc.lng.toFixed(5);
+    $('alt').textContent=loc.alt?loc.alt.toFixed(0)+'m':'--';$('gps').textContent='GPS Active';
+    initMap();if(!map)return;
+    if(!posMark){posMark=L.circleMarker([loc.lat,loc.lng],{radius:7,color:'#fff',fillColor:'#38bdf8',fillOpacity:1}).addTo(map);map.setView([loc.lat,loc.lng],12);}
+    else posMark.setLatLng([loc.lat,loc.lng]);
+  },()=>{$('gps').textContent='GPS blocked';},{enableHighAccuracy:true});
+}
+function dropPin(txt,color){if(!map||!loc.lat)return;
+  const ic=L.divIcon({html:`<div class="pin" style="background:${color}"></div>`,iconSize:[20,20],iconAnchor:[10,20]});
+  L.marker([loc.lat,loc.lng],{icon:ic}).addTo(pinLayer).bindPopup(txt).openPopup();
+  map.setView([loc.lat,loc.lng],12);
+}
+
+$('exp').onclick=()=>{
+  if(!log.length)return alert('No data yet');
+  const rows=[['timestamp_iso','o2_pct','quake_g','tilt_deg','flood_cm','lat','lng','alt']];
+  log.forEach(r=>rows.push([new Date(r[0]).toISOString(),r[1].toFixed(2),r[2].toFixed(2),r[3].toFixed(1),r[4].toFixed(0),r[5]??'',r[6]??'',r[7]??'']));
+  const csv=rows.map(x=>x.join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download='mountainwatch.csv';a.click();
+};
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+window.addEventListener('load',()=>{initMap();initGPS();});
+sim();
+</script>
+</body>
+</html>
