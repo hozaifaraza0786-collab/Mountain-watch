@@ -10,47 +10,34 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-:root{--bg:#080c0f;--card:#10161c;--card2:#151e26;--card3:#1c2732;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.16);--txt:#f0f4f8;--txt2:#8b9aa8;--txt3:#566573;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--acc:#38bdf8;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,sans-serif;--r:18px;--card-shadow:0 16px 36px -22px rgba(0,0,0,.85);--blur:none}
+:root{--bg:#080c0f;--card:#10161c;--card2:#151e26;--card3:#1c2732;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.16);--txt:#f0f4f8;--txt2:#8b9aa8;--txt3:#566573;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--acc:#38bdf8;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,sans-serif;--r:18px;--card-shadow:0 16px 36px -22px rgba(0,0,0,.85)}
 [data-theme="light"]{--bg:#eef2f6;--card:#fff;--card2:#f5f8fb;--card3:#e8eff6;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.16);--txt:#0c141c;--txt2:#4f6070;--txt3:#7e8f9f;--ok:#059669;--warn:#d97706;--bad:#dc2626;--acc:#0284c7;--card-shadow:0 12px 28px -18px rgba(15,23,42,.35)}
 [data-theme="contrast"]{--bg:#000;--card:#111;--card2:#1b1b1b;--card3:#262626;--line:#555;--line2:#888;--txt:#fff;--txt2:#ddd;--txt3:#aaa;--ok:#00e676;--warn:#ffc400;--bad:#ff1744;--acc:#00e5ff}
-
-/* ===== UI STYLE VARIANTS ===== */
-/* 1. Editorial (default) */
 [data-ui="editorial"] .hero-title{font-family:var(--serif)}
-/* 2. Clean Daylight — minimal, rounder, soft */
 [data-ui="clean"]{--r:22px}
 [data-ui="clean"] .card,[data-ui="clean"] .hero-left{box-shadow:0 6px 24px -14px rgba(0,0,0,.35);border-radius:22px}
 [data-ui="clean"] .hero-title{font-family:var(--sans);font-weight:700;letter-spacing:-1.2px}
 [data-ui="clean"] .o2-big,[data-ui="clean"] .cond-num{font-family:var(--sans)}
-/* 3. Mission Control — tactical, sharp, glow */
 [data-ui="mission"]{--r:6px;--line:rgba(56,189,248,.22);--line2:rgba(56,189,248,.45)}
 [data-ui="mission"] .card,[data-ui="mission"] .hero-left{border-radius:6px;border-color:var(--line2);background:linear-gradient(180deg,rgba(56,189,248,.05),transparent 40%),var(--card)}
 [data-ui="mission"] .hero-title,[data-ui="mission"] .o2-big,[data-ui="mission"] .cond-num{font-family:var(--mono);text-transform:uppercase}
 [data-ui="mission"] .topbar{border-bottom:2px solid var(--acc)}
 [data-ui="mission"] .chip{border-radius:4px}
-/* 4. Compact Grid — dense multi-column */
 [data-ui="compact"] .bento{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 [data-ui="compact"] .hero-grid{grid-template-columns:1fr 1fr}
 [data-ui="compact"] .hero-title{font-size:1.75rem}
 [data-ui="compact"] .card{padding:11px}
-[data-ui="compact"] .kpi-pad{display:none}
-/* 5. Glass Aurora — frosted glass + moving gradient */
-[data-ui="glass"]{--blur:blur(14px)}
 [data-ui="glass"] body{background:linear-gradient(125deg,#07131f,#0c1b2e,#1a1033,#07131f);background-size:400% 400%;animation:aurora 16s ease infinite}
 @keyframes aurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 [data-ui="glass"] .card,[data-ui="glass"] .hero-left,[data-ui="glass"] .topbar,[data-ui="glass"] .drawer{background:rgba(16,24,34,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.14)}
 [data-ui="glass"] .hero-title{font-family:var(--sans);font-weight:300;letter-spacing:-1px}
-
-/* Density */
 [data-density="compact"] .card{padding:11px}
 [data-density="compact"] .hero-left{padding:12px}
 [data-density="compact"] .ch{margin-bottom:7px}
 [data-density="compact"] .hz-row{padding:6px 0}
 [data-density="compact"] .hist{height:52px}
 [data-density="compact"] .o2-big{font-size:1.85rem}
-/* Motion off */
 [data-motion="reduced"] *{animation:none!important;transition:none!important}
-
 *{box-sizing:border-box;margin:0;padding:0;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 html,body{width:100%;overflow-x:hidden}
 body{background:var(--bg);color:var(--txt);padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));max-width:1180px;margin:auto;min-height:100dvh;overflow-y:auto;transition:background .25s,color .25s}
@@ -74,7 +61,7 @@ body{background:var(--bg);color:var(--txt);padding:calc(12px + env(safe-area-ins
 @keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.28s;z-index:9500}
 .backdrop.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:272px;max-width:82vw;background:var(--card);border-right:1px solid var(--line2);border-radius:0 22px 22px 0;transform:translateX(-108%);transition:transform .34s cubic-bezier(.2,.9,.25,1);z-index:9600;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 13px calc(14px + env(safe-area-inset-bottom));box-shadow:20px 0 55px rgba(0,0,0,.55);max-height:100dvh;overflow-y:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:276px;max-width:84vw;background:var(--card);border-right:1px solid var(--line2);border-radius:0 22px 22px 0;transform:translateX(-108%);transition:transform .34s cubic-bezier(.2,.9,.25,1);z-index:9600;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 13px calc(14px + env(safe-area-inset-bottom));box-shadow:20px 0 55px rgba(0,0,0,.55);max-height:100dvh;overflow-y:auto}
 .drawer.open{transform:translateX(0)}
 .d-head{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 14px;border-bottom:1px solid var(--line)}
 .d-head b{font-size:.82rem;letter-spacing:.8px;text-transform:uppercase}
@@ -84,10 +71,11 @@ body{background:var(--bg);color:var(--txt);padding:calc(12px + env(safe-area-ins
 .d-btn{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--txt2);font-size:.82rem;font-weight:600;text-align:left;cursor:pointer;transition:.2s;opacity:0;transform:translateX(-16px)}
 .drawer.open .d-btn{animation:dIn .32s cubic-bezier(.2,.9,.3,1) forwards}
 .drawer.open .d-btn:nth-child(1){animation-delay:.04s}
-.drawer.open .d-btn:nth-child(2){animation-delay:.09s}
-.drawer.open .d-btn:nth-child(3){animation-delay:.14s}
-.drawer.open .d-btn:nth-child(4){animation-delay:.19s}
-.drawer.open .d-btn:nth-child(5){animation-delay:.24s}
+.drawer.open .d-btn:nth-child(2){animation-delay:.08s}
+.drawer.open .d-btn:nth-child(3){animation-delay:.12s}
+.drawer.open .d-btn:nth-child(4){animation-delay:.16s}
+.drawer.open .d-btn:nth-child(5){animation-delay:.20s}
+.drawer.open .d-btn:nth-child(6){animation-delay:.24s}
 @keyframes dIn{to{opacity:1;transform:none}}
 .d-btn:hover{background:var(--card2);color:var(--txt);transform:translateX(4px)}
 .d-btn.on{background:var(--card2);color:var(--txt);border-color:var(--line2)}
@@ -101,8 +89,6 @@ body{background:var(--bg);color:var(--txt);padding:calc(12px + env(safe-area-ins
 .tab-sec{display:none}
 .tab-sec.on{display:block;animation:rise .36s cubic-bezier(.2,.85,.25,1)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-
-/* Grids */
 .hero-grid{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:12px;transition:grid-template-columns .25s}
 .bento{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:12px;transition:grid-template-columns .25s}
 @media(min-width:700px){.hero-grid{grid-template-columns:1.08fr 1fr}.bento{grid-template-columns:1fr 1fr}}
@@ -143,7 +129,6 @@ body{background:var(--bg);color:var(--txt);padding:calc(12px + env(safe-area-ins
   .man-grid{grid-template-columns:1fr 1fr}
   .btn-add{grid-column:span 2;justify-content:center}
 }
-
 .hero-left{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;animation:cardIn .55s cubic-bezier(.2,.85,.25,1) both;box-shadow:var(--card-shadow)}
 .hero-left::after{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.11),transparent 65%);pointer-events:none;transition:opacity .3s}
 .topo{position:absolute;inset:0;width:100%;height:100%;opacity:.28;pointer-events:none}
@@ -290,7 +275,6 @@ label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--txt2);m
 .sw{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.2s cubic-bezier(.2,1.4,.4,1)}
 .sw:hover{transform:scale(1.22)}
 .sw.on{border-color:#fff;transform:scale(1.14)}
-/* UI cards selector */
 .ui-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin-top:6px}
 .ui-opt{border:1px solid var(--line2);background:var(--card);border-radius:11px;padding:9px;cursor:pointer;text-align:left;transition:.2s;position:relative}
 .ui-opt:hover{border-color:var(--acc);transform:translateY(-1px)}
@@ -303,6 +287,21 @@ label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--txt2);m
 .us-mission{background:linear-gradient(135deg,#04101a,#0b2a3d);border-color:#38bdf8}
 .us-compact{background:repeating-linear-gradient(90deg,#10161c 0 6px,#1c2732 6px 8px)}
 .us-glass{background:linear-gradient(135deg,#1c2732,#0c1b2e 50%,#2b1a4a)}
+#qrModal{position:fixed;inset:0;background:rgba(4,14,16,.92);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:9800;overflow-y:auto}
+#qrModal.on{display:flex}
+.qr-poster{width:100%;max-width:390px;border-radius:26px;padding:20px 18px 16px;text-align:center;background:radial-gradient(circle at 50% 10%,#0f3a3a,#062527 60%,#03191b);border:1px solid rgba(52,211,153,.3);box-shadow:0 28px 70px rgba(0,0,0,.75);color:#fff;animation:pop .32s cubic-bezier(.2,1.35,.4,1);position:relative}
+.qr-close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;cursor:pointer;font-size:.85rem}
+.qr-title{font-size:1.65rem;font-weight:900;letter-spacing:1px;font-family:var(--sans);color:#f4fffb;margin-top:4px}
+.qr-sub{font-size:.68rem;letter-spacing:1.6px;color:#9ed8cd;margin-top:4px;font-weight:600}
+.qr-line{width:110px;height:5px;border-radius:99px;background:#4ade80;margin:10px auto 14px}
+.qr-white-card{background:#f8fffe;border-radius:20px;padding:16px 14px 14px;color:#062b2d;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.qr-white-card h3{font-size:.82rem;font-weight:800;letter-spacing:.7px;margin-bottom:10px;color:#0b3b3c}
+#qrCanvas{width:230px;height:230px;margin:0 auto;display:block;background:#fff;border-radius:12px;padding:8px;image-rendering:pixelated}
+.qr-hint{font-size:.84rem;font-weight:700;margin-top:10px;color:#123f41}
+.qr-live{font-size:.68rem;letter-spacing:.6px;color:#9ed8cd;margin-top:14px}
+.qr-url{font-size:.58rem;color:#7fb9af;word-break:break-all;margin-top:4px;font-family:var(--mono)}
+.qr-actions{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.qr-actions button{padding:7px 12px;border-radius:99px;font-size:.7rem;font-weight:700;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#eafffb;cursor:pointer}
 #alarm{position:fixed;inset:0;background:rgba(5,8,11,.92);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999;text-align:center;backdrop-filter:blur(7px)}
 #alarm.on{display:flex}
 #alarm .modal{background:var(--card);border:2px solid var(--bad);border-radius:20px;padding:24px;max-width:340px;box-shadow:0 0 65px -10px var(--bad);animation:pop .32s cubic-bezier(.2,1.4,.4,1)}
@@ -312,6 +311,12 @@ label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--txt2);m
 #toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(70px);background:var(--card3);border:1px solid var(--acc);color:var(--txt);padding:8px 15px;border-radius:99px;font-size:.72rem;font-weight:700;z-index:10000;opacity:0;transition:.3s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
 #toast.on{transform:translateX(-50%) translateY(0);opacity:1}
 .foot-note{font-family:var(--mono);font-size:.58rem;color:var(--txt3);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 4px 0;border-top:1px solid var(--line);margin-top:14px}
+.snd-btn{width:38px;height:38px;border-radius:11px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;color:var(--txt2);font-size:.9rem;transition:.2s}
+.snd-btn:hover{border-color:var(--acc);color:var(--txt)}
+.snd-btn.on{color:var(--ok);border-color:rgba(52,211,153,.4)}
+.snd-btn.off{color:var(--txt3)}
+@keyframes shakeWarn{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.sound-flash{animation:shakeWarn .35s ease 2}
 </style>
 </head>
 <body>
@@ -323,6 +328,7 @@ label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--txt2);m
   </div>
   <div class="t-right">
     <button class="loc-pill" id="locQuick"><i></i><span id="topLoc">Ramgarh</span> ▾</button>
+    <button class="snd-btn on" id="soundBtn" title="Toggle alert sound">🔊</button>
     <button class="icon-pill" id="themeBtn">◐</button>
   </div>
 </header>
@@ -336,6 +342,7 @@ label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--txt2);m
     <button class="d-btn" data-tab="alerts"><span class="d-ico">🔔</span> Alerts</button>
     <button class="d-btn" data-tab="sim"><span class="d-ico">🎬</span> Controls</button>
     <button class="d-btn" data-tab="cfg"><span class="d-ico">⚙️</span> Settings</button>
+    <button class="d-btn" id="qrMenuBtn"><span class="d-ico">📱</span> Scan QR to Open App</button>
   </nav>
   <div class="d-foot">
     <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span class="d-live"><i></i>LIVE</span><span id="drawerSrc">SIMULATOR</span></div>
@@ -521,8 +528,6 @@ label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--txt2);m
 <section class="tab-sec" id="p-cfg">
   <div class="card">
     <div class="ch"><span class="ct">Settings &amp; Personalization</span></div>
-
-    <!-- NEW: Complete UI style selector -->
     <div class="box" style="margin-bottom:10px">
       <h4>Interface Design (Complete UI Options)</h4>
       <div class="ui-grid" id="uiGrid">
@@ -533,7 +538,6 @@ label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--txt2);m
         <button class="ui-opt" data-ui="glass"><div class="ui-swatch us-glass"></div><b>Glass Aurora</b><small>Frosted glass + moving gradient</small></button>
       </div>
     </div>
-
     <div class="set-grid">
       <div class="box">
         <h4>Color Theme</h4>
@@ -548,7 +552,6 @@ label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--txt2);m
           <div class="sw" data-c="#f87171" style="background:#f87171"></div>
         </div>
       </div>
-
       <div class="box">
         <h4>Layout &amp; Motion</h4>
         <label>Card Density</label>
@@ -562,25 +565,56 @@ label{display:block;font-family:var(--mono);font-size:.62rem;color:var(--txt2);m
           <option value="satellite">Satellite</option>
         </select>
       </div>
-
+      <div class="box">
+        <h4>Alerts &amp; Sound</h4>
+        <label>Sound Warning</label>
+        <select id="soundMode">
+          <option value="full">Sound + Popup (default)</option>
+          <option value="sound">Sound only (no popup)</option>
+          <option value="popup">Popup only (muted)</option>
+          <option value="off">Muted</option>
+        </select>
+        <label>Volume</label>
+        <select id="volSel">
+          <option value="0.9">Loud (100%)</option>
+          <option value="0.6">Medium (65%)</option>
+          <option value="0.3">Low (30%)</option>
+        </select>
+      </div>
       <div class="box">
         <h4>Station Identity</h4>
         <label>Station Subtitle</label><input type="text" id="stationIn" placeholder="High-Altitude Watch">
-        <label>Auto Full-Screen Alarm</label>
-        <select id="autoAlarm"><option value="on">Enabled</option><option value="off">Disabled</option></select>
       </div>
-
       <div class="box"><h4>Oxygen (%) — Warn 18 / Critical 17</h4><div class="tr"><div><label>Warn</label><input type="number" step="0.1" id="tw-o2"></div><div><label>Critical</label><input type="number" step="0.1" id="tb-o2"></div></div></div>
       <div class="box"><h4>Seismic (g)</h4><div class="tr"><div><label>Warn</label><input type="number" step="0.01" id="tw-quake"></div><div><label>Critical</label><input type="number" step="0.01" id="tb-quake"></div></div></div>
       <div class="box"><h4>Slope Tilt (°)</h4><div class="tr"><div><label>Warn</label><input type="number" step="0.5" id="tw-tilt"></div><div><label>Critical</label><input type="number" step="0.5" id="tb-tilt"></div></div></div>
       <div class="box"><h4>Flood (cm)</h4><div class="tr"><div><label>Warn</label><input type="number" step="1" id="tw-flood"></div><div><label>Critical</label><input type="number" step="1" id="tb-flood"></div></div></div>
     </div>
-
     <div class="row" style="margin-top:12px"><button class="btn p" id="saveSet">💾 Save Configuration</button><button class="btn" id="resetSet">↺ Reset Defaults</button></div>
   </div>
 </section>
 
 <footer class="foot-note"><span>RIDGEWATCH · BUILT FOR HIGH PLACES</span><span>INFORMATIONAL TELEMETRY</span></footer>
+
+<div id="qrModal">
+  <div class="qr-poster">
+    <button class="qr-close" id="qrClose">✕</button>
+    <div class="qr-title">MOUNTAIN-WATCH</div>
+    <div class="qr-sub">YOUR NEXT ADVENTURE STARTS HERE</div>
+    <div class="qr-line"></div>
+    <div class="qr-white-card">
+      <h3>SCAN TO OPEN THE APP</h3>
+      <canvas id="qrCanvas" width="460" height="460"></canvas>
+      <div class="qr-hint">Point your camera at the code</div>
+    </div>
+    <div class="qr-live">Mountain-watch • Live on GitHub Pages</div>
+    <div class="qr-url" id="qrUrl"></div>
+    <div class="qr-actions">
+      <button id="qrDownload">⬇ Save QR Image</button>
+      <button id="qrCopy">📋 Copy Link</button>
+    </div>
+  </div>
+</div>
 
 <div id="alarm"><div class="modal"><h2 id="aTitle">CRITICAL ALERT</h2><p id="aMsg"></p><button class="btn dan" id="dismissBtn" style="width:100%;justify-content:center">Acknowledge &amp; Mute</button></div></div>
 <div id="toast"></div>
@@ -594,22 +628,166 @@ const lvHi=(v,t)=>v>=t.b?'bad':v>=t.w?'warn':'ok';
 const lvO2=(v,t)=>v<=t.b?'bad':v<=t.w?'warn':'ok';
 
 window.addEventListener('error',ev=>{
-  let el=$('err');if(!el){el=document.createElement('div');el.id='err';
+  let el=document.getElementById('err');if(!el){el=document.createElement('div');el.id='err';
     el.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#7f1d1d;color:#fff;padding:7px;border-radius:8px;font-size:11px;font-family:monospace';document.body.appendChild(el)}
   el.textContent='ERR: '+(ev.message||'?')+' @L'+(ev.lineno||0);
 });
 const mem={},store={get:k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]||null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
 function toast(m){const t=$('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2000)}
 
+const APP_URL='https://hozaifaraza0786-collab.github.io/Mountain-watch/';
+
+/* ===== SOUND ENGINE (Web Audio, no external files) ===== */
+let audioCtx=null, soundUnlocked=false, sirenTimer=null, lastWarnBeep=0;
+function unlockAudio(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    soundUnlocked=true;
+  }catch(e){}
+}
+['click','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,unlockAudio,{once:true,passive:true}));
+
+function beep(freq,dur,type,vol,delay){
+  try{
+    if(!audioCtx)return;
+    const now=audioCtx.currentTime+(delay||0);
+    const osc=audioCtx.createOscillator();
+    const g=audioCtx.createGain();
+    osc.type=type||'sine';
+    osc.frequency.setValueAtTime(freq,now);
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.exponentialRampToValueAtTime(vol||0.5,now+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+    osc.connect(g);g.connect(audioCtx.destination);
+    osc.start(now);osc.stop(now+dur+0.05);
+  }catch(e){}
+}
+function playWarnSound(){
+  if(set.soundMode==='off'||set.soundMode==='popup')return;
+  const now=Date.now();if(now-lastWarnBeep<2500)return;lastWarnBeep=now;
+  const v=+set.vol||0.6;
+  beep(880,0.18,'triangle',v,0);
+  beep(1174,0.22,'triangle',v,0.2);
+}
+function playCriticalSiren(){
+  if(set.soundMode==='off'||set.soundMode==='popup')return;
+  stopSiren();
+  const v=+set.vol||0.7;
+  function pulse(){
+    beep(1000,0.18,'sawtooth',v,0);
+    beep(750,0.18,'sawtooth',v,0.2);
+    beep(1000,0.18,'sawtooth',v,0.4);
+    beep(750,0.22,'sawtooth',v,0.6);
+  }
+  pulse();
+  sirenTimer=setInterval(pulse,2600);
+}
+function stopSiren(){if(sirenTimer){clearInterval(sirenTimer);sirenTimer=null}}
+
+function shakeBanner(){try{
+  const a=$('alarm');if(a&&a.classList.contains('on')){a.querySelector('.modal').classList.remove('sound-flash');void a.offsetWidth;a.querySelector('.modal').classList.add('sound-flash')}
+}catch(e){}}
+
+/* ===== QR GENERATOR (built-in) ===== */
+const QR=(function(){
+  const EXP=new Array(256),LOG=new Array(256);
+  for(let i=0;i<8;i++)EXP[i]=1<<i;
+  for(let i=8;i<256;i++)EXP[i]=EXP[i-4]^EXP[i-5]^EXP[i-6]^EXP[i-8];
+  for(let i=0;i<255;i++)LOG[EXP[i]]=i;
+  function mul(a,b){return (a===0||b===0)?0:EXP[(LOG[a]+LOG[b])%255]}
+  function rsPoly(deg){let p=[1];for(let i=0;i<deg;i++){let np=new Array(p.length+1).fill(0);for(let j=0;j<p.length;j++){np[j]^=p[j];np[j+1]^=mul(p[j],EXP[i])}p=np}return p}
+  function rsEncode(data,ecLen){const gen=rsPoly(ecLen),res=new Array(ecLen).fill(0);
+    for(const d of data){const f=d^res[0];res.shift();res.push(0);for(let i=0;i<ecLen;i++)res[i]^=mul(gen[i+1],f)}return res}
+  function makeQR(text){
+    const bytes=[];for(let i=0;i<text.length;i++)bytes.push(text.charCodeAt(i)&255);
+    const tbl={1:[19,7],2:[34,10],3:[55,15],4:[80,20],5:[108,26],6:[136,18],7:[156,20],8:[194,24],9:[232,30],10:[274,18]};
+    let ver=1;while(ver<=10&&tbl[ver][0]<bytes.length+2)ver++;if(ver>10)ver=10;
+    const [dataCap,ecLen]=tbl[ver],bits=[];
+    function push(val,len){for(let i=len-1;i>=0;i--)bits.push((val>>i)&1)}
+    push(4,4);push(bytes.length,8);for(const b of bytes)push(b,8);
+    while(bits.length%8)bits.push(0);
+    const pads=[0xEC,0x11];let pi=0;while(bits.length<dataCap*8)push(pads[pi++%2],8);
+    const dataCW=[];for(let i=0;i<bits.length;i+=8){let v=0;for(let j=0;j<8;j++)v=(v<<1)|bits[i+j];dataCW.push(v)}
+    const ec=rsEncode(dataCW,ecLen),all=[...dataCW,...ec],size=17+ver*4;
+    const grid=Array.from({length:size},()=>new Array(size).fill(null));
+    function finder(r,c){for(let y=-1;y<=7;y++)for(let x=-1;x<=7;x++){
+      const yy=r+y,xx=c+x;if(yy<0||yy>=size||xx<0||xx>=size)continue;
+      const on=(y>=0&&y<=6&&(x===0||x===6))||(x>=0&&x<=6&&(y===0||y===6))||(y>=2&&y<=4&&x>=2&&x<=4);
+      grid[yy][xx]=on?1:0}}
+    finder(0,0);finder(0,size-7);finder(size-7,0);
+    for(let i=8;i<size-8;i++){if(grid[6][i]===null)grid[6][i]=i%2===0?1:0;if(grid[i][6]===null)grid[i][6]=i%2===0?1:0}
+    grid[size-8][8]=1;
+    const alPos=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+    if(ver>=2){const ps=alPos[ver];for(const r of ps)for(const c of ps){
+      if((r<9&&c<9)||(r<9&&c>size-10)||(r>size-10&&c<9))continue;
+      for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){const on=(Math.abs(y)===2||Math.abs(x)===2||(y===0&&x===0));grid[r+y][c+x]=on?1:0}}}
+    let bi=0;
+    for(let right=size-1;right>=1;right-=2){
+      if(right===6)right--;
+      for(let vert=0;vert<size;vert++){
+        const up=((right+1)&2)===0,y=up?size-1-vert:vert;
+        for(let j=0;j<2;j++){
+          const x=right-j;if(grid[y][x]!==null)continue;
+          let bit=(bi<all.length*8)?((all[bi>>3]>>(7-(bi&7)))&1):0;bi++;
+          if((x+y)%2===0)bit^=1;
+          grid[y][x]=bit;
+        }
+      }
+    }
+    const fmtBits=[1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
+    const fpos=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    for(let i=0;i<15;i++){const [x,y]=fpos[i];grid[y][x]=fmtBits[i]}
+    for(let i=0;i<8;i++)grid[8][size-1-i]=fmtBits[i];
+    for(let i=8;i<15;i++)grid[size-15+i][8]=fmtBits[i];
+    return {grid,size};
+  }
+  return {makeQR};
+})();
+function drawQR(canvas,text){
+  const {grid,size}=QR.makeQR(text),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  const quiet=4,total=size+quiet*2,cell=Math.floor(W/total),off=Math.floor((W-cell*total)/2)+quiet*cell;
+  ctx.fillStyle='#063231';
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(grid[y][x])ctx.fillRect(off+x*cell,off+y*cell,cell,cell);
+}
+function renderQRPoster(){
+  const url=$('qrUrl');if(url)url.textContent=APP_URL;
+  const cv=$('qrCanvas');if(!cv)return;
+  try{drawQR(cv,APP_URL)}catch(e){}
+}
+function openQR(){closeD();$('qrModal').classList.add('on');renderQRPoster();setTimeout(renderQRPoster,300)}
+$('qrMenuBtn').onclick=openQR;
+$('qrClose').onclick=()=>$('qrModal').classList.remove('on');
+$('qrModal').onclick=e=>{if(e.target===$('qrModal'))$('qrModal').classList.remove('on')};
+$('qrCopy').onclick=()=>{try{navigator.clipboard.writeText(APP_URL);toast('App link copied')}catch(e){toast(APP_URL)}};
+$('qrDownload').onclick=()=>{
+  const c=document.createElement('canvas');c.width=780;c.height=1040;
+  const x=c.getContext('2d'),g=x.createRadialGradient(390,120,40,390,520,620);
+  g.addColorStop(0,'#0f3a3a');g.addColorStop(.6,'#062527');g.addColorStop(1,'#03191b');
+  x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#f4fffb';x.font='900 52px system-ui,sans-serif';x.textAlign='center';x.fillText('MOUNTAIN-WATCH',390,96);
+  x.fillStyle='#9ed8cd';x.font='600 21px system-ui,sans-serif';x.fillText('YOUR NEXT ADVENTURE STARTS HERE',390,138);
+  x.fillStyle='#4ade80';x.beginPath();x.roundRect(300,156,180,8,8);x.fill();
+  x.fillStyle='#f8fffe';x.beginPath();x.roundRect(90,196,600,700,34);x.fill();
+  x.fillStyle='#0b3b3c';x.font='800 26px system-ui,sans-serif';x.fillText('SCAN TO OPEN THE APP',390,250);
+  const qr=$('qrCanvas');if(qr)x.drawImage(qr,170,280,440,440);
+  x.fillStyle='#123f41';x.font='700 28px system-ui,sans-serif';x.fillText('Point your camera at the code',390,770);
+  x.fillStyle='#9ed8cd';x.font='500 22px system-ui,sans-serif';x.fillText('Mountain-watch • Live on GitHub Pages',390,956);
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='mountain-watch-qr.png';a.click();toast('QR poster saved');
+};
+
+/* ===== SETTINGS & STATE ===== */
 const DEF={
   theme:'dark', ui:'editorial', density:'comfortable', motion:'full', mapStyle:'streets',
   accent:'#38bdf8', station:'High-Altitude Watch', autoAlarm:'on',
+  soundMode:'full', vol:'0.6',
   T:{o2:{w:18.0,b:17.0},quake:{w:.15,b:.35},tilt:{w:5,b:10},flood:{w:60,b:90}}
 };
 let set=cp(DEF);
-try{const raw=JSON.parse(store.get('mw_pro_cfg_v4')||'null');
+try{const raw=JSON.parse(store.get('mw_pro_cfg_v5')||'null');
   if(raw&&typeof raw==='object'){
-    ['theme','ui','density','motion','mapStyle','accent','station','autoAlarm'].forEach(k=>{if(raw[k])set[k]=raw[k]});
+    ['theme','ui','density','motion','mapStyle','accent','station','autoAlarm','soundMode','vol'].forEach(k=>{if(raw[k])set[k]=raw[k]});
     if(raw.T)['o2','quake','tilt','flood'].forEach(k=>{
       if(raw.T[k]&&isFinite(+raw.T[k].w)&&isFinite(+raw.T[k].b)){
         let w=+raw.T[k].w,b=+raw.T[k].b;
@@ -629,7 +807,7 @@ const PRESETS=[
   {n:'Sikkim',short:'Sikkim',region:'SIKKIM · INDIA',lat:27.533,lng:88.5122,z:10,alt:4000},
   {n:'Nepal',short:'Nepal',region:'KHUMBU · NEPAL',lat:28.3949,lng:84.124,z:9,alt:3440}
 ];
-const loc={...PRESETS[0],label:PRESETS[0].n};
+const loc={lat:23.63,lng:85.52,alt:300,label:'Ramgarh (Jharkhand)',short:'Ramgarh',region:'JHARKHAND · INDIA'};
 let gpsLoc={lat:null,lng:null,alt:null,acc:null};
 let map=null,tileLayer=null,tmark=null,pm=null,simT=null,scenT=null,logs=[],alarmOn=false,hasGps=false,expanded=false,hist=[],man=[],acked={o2:false,quake:false,tilt:false,flood:false},activeScenario=false,weatherFetched=false,gpsInit=false;
 let suppressPopupUntil=0;
@@ -665,7 +843,7 @@ const openD=()=>{drawer.classList.add('open');backdrop.classList.add('on')};
 const closeD=()=>{drawer.classList.remove('open');backdrop.classList.remove('on')};
 $('menuBtn').onclick=openD;$('drawerClose').onclick=closeD;backdrop.onclick=closeD;
 $('locQuick').onclick=()=>document.querySelector('.d-btn[data-tab="map"]').click();
-document.querySelectorAll('.d-btn').forEach(b=>b.onclick=function(){
+document.querySelectorAll('.d-btn[data-tab]').forEach(b=>b.onclick=function(){
   document.querySelectorAll('.d-btn').forEach(x=>x.classList.remove('on'));this.classList.add('on');
   document.querySelectorAll('.tab-sec').forEach(x=>x.classList.remove('on'));
   const sec=$('p-'+this.dataset.tab);if(sec)sec.classList.add('on');closeD();
@@ -736,7 +914,6 @@ function renderPresets(){
     const p=PRESETS.find(x=>x.n===b.dataset.n);if(p){placeT(p.lat,p.lng,p.z,p.n,p.short,p.region,p.alt);toast('Sector: '+p.short)}});
 }
 
-/* Map tiles style */
 function tileURL(){
   if(set.mapStyle==='dark')return 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
   if(set.mapStyle==='satellite')return 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
@@ -835,17 +1012,30 @@ function render(){
       }
     }
   }
-  if(trig&&!alarmOn&&set.autoAlarm==='on'){
-    alarmOn=true;st('aTitle','CRITICAL ALERT');st('aMsg',trig.t+' — Sector: '+loc.short);
-    $('alarm').classList.add('on');dropPin(trig.t,'#f87171');
+
+  if(al.length){
+    const hasCritical=al.some(a=>a.s==='bad');
+    if(hasCritical&&Date.now()>suppressPopupUntil){
+      playCriticalSiren();
+      if(trig&&!alarmOn&&set.autoAlarm==='on'&&set.soundMode!=='sound'){
+        alarmOn=true;st('aTitle','CRITICAL ALERT');st('aMsg',trig.t+' — Sector: '+loc.short);
+        $('alarm').classList.add('on');dropPin(trig.t,'#f87171');shakeBanner();
+      }
+    } else if(!hasCritical){
+      playWarnSound();
+      stopSiren();
+    }
+  } else {
+    stopSiren();
   }
   muteUI();
 }
 function dismiss(){
   alarmOn=false;$('alarm').classList.remove('on');
+  stopSiren();
   if(lvO2(S.o2,T.o2)==='bad')acked.o2=true;if(lvHi(S.quake,T.quake)==='bad')acked.quake=true;
   if(lvHi(S.tilt,T.tilt)==='bad')acked.tilt=true;if(lvHi(S.flood,T.flood)==='bad')acked.flood=true;
-  muteUI();toast('Acknowledged — muted while critical');
+  muteUI();toast('Acknowledged — muted');
 }
 
 function ingest(r){
@@ -882,7 +1072,7 @@ function scenario(type){
 }
 function resetNormal(){
   clearInterval(simT);clearInterval(scenT);activeScenario=false;alarmOn=false;
-  acked={o2:false,quake:false,tilt:false,flood:false};$('alarm').classList.remove('on');
+  acked={o2:false,quake:false,tilt:false,flood:false};$('alarm').classList.remove('on');stopSiren();
   applyAlt(loc.alt||300,'AUTO DETECT','GPS + TERRAIN DEM');
   ingest({o2:S.o2,quake:.02,tilt:1,flood:20,temp:S.temp,hum:55,pres:S.pres});startSim();toast('Reset to nominal');
 }
@@ -948,14 +1138,13 @@ function expand(on){
   st('fsBtn',on?'Minimize':'Expand');setTimeout(()=>{try{map&&map.invalidateSize()}catch(e){}},280);
 }
 
-/* Settings + UI style apply */
 function applyUI(){
   document.documentElement.dataset.ui=set.ui;
   document.documentElement.dataset.density=set.density;
   document.documentElement.dataset.motion=set.motion;
   document.querySelectorAll('.ui-opt').forEach(b=>b.classList.toggle('on',b.dataset.ui===set.ui));
-  if(set.ui==='clean'&&set.theme==='dark'){document.documentElement.dataset.theme='light';}
-  if(set.ui==='editorial'&&set.theme==='light'){document.documentElement.dataset.theme='dark';}
+  if(set.ui==='clean'&&set.theme==='dark')document.documentElement.dataset.theme='light';
+  if((set.ui==='editorial'||set.ui==='mission'||set.ui==='glass')&&set.theme==='light')document.documentElement.dataset.theme='dark';
   applyMapStyle();
   handleViewportChange();
 }
@@ -963,16 +1152,23 @@ function applySettings(){
   document.documentElement.dataset.theme=set.theme;
   document.documentElement.style.setProperty('--acc',set.accent);
   st('stationSub',set.station||'High-Altitude Watch');T=set.T;
-  $('themeSel').value=set.theme;$('stationIn').value=set.station||'';$('autoAlarm').value=set.autoAlarm;
+  $('themeSel').value=set.theme;$('stationIn').value=set.station||'';
   $('densitySel').value=set.density;$('motionSel').value=set.motion;$('mapStyleSel').value=set.mapStyle;
+  if($('soundMode'))$('soundMode').value=set.soundMode||'full';
+  if($('volSel'))$('volSel').value=set.vol||'0.6';
   ['o2','quake','tilt','flood'].forEach(k=>{$('tw-'+k).value=T[k].w;$('tb-'+k).value=T[k].b});
   document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s.dataset.c===set.accent));
+  const sb=$('soundBtn');
+  if(sb){
+    const muted=(set.soundMode==='off'||set.soundMode==='popup');
+    sb.textContent=muted?'🔇':'🔊';sb.className='snd-btn '+(muted?'off':'on');
+  }
   applyUI();
 }
 document.querySelectorAll('.ui-opt').forEach(b=>b.onclick=()=>{
   set.ui=b.dataset.ui;
   if(set.ui==='clean')set.theme='light';
-  if(set.ui==='editorial'||set.ui==='mission'||set.ui==='glass')if(set.theme==='light')set.theme='dark';
+  if((set.ui==='editorial'||set.ui==='mission'||set.ui==='glass')&&set.theme==='light')set.theme='dark';
   applySettings();render();toast('Interface: '+b.querySelector('b').textContent);
 });
 $('saveSet').onclick=()=>{
@@ -989,10 +1185,11 @@ $('saveSet').onclick=()=>{
     motion:$('motionSel').value,
     mapStyle:$('mapStyleSel').value,
     station:$('stationIn').value||'High-Altitude Watch',
-    autoAlarm:$('autoAlarm').value,
+    soundMode:$('soundMode')?$('soundMode').value:'full',
+    vol:$('volSel')?$('volSel').value:'0.6',
     T:nt
   });
-  store.set('mw_pro_cfg_v4',JSON.stringify(set));
+  store.set('mw_pro_cfg_v5',JSON.stringify(set));
   applySettings();render();toast('Configuration saved');
 };
 document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{
@@ -1008,12 +1205,11 @@ window.addEventListener('orientationchange',handleViewportChange);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',handleViewportChange);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)handleViewportChange()});
 
-/* Wire */
 document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>scenario(b.dataset.sc));
 $('resetBtn').onclick=resetNormal;$('dismissBtn').onclick=dismiss;
-$('rearmBtn').onclick=()=>{acked={o2:false,quake:false,tilt:false,flood:false};alarmOn=false;suppressPopupUntil=0;muteUI();render();toast('Alarms re-armed')};
+$('rearmBtn').onclick=()=>{acked={o2:false,quake:false,tilt:false,flood:false};alarmOn=false;suppressPopupUntil=0;stopSiren();muteUI();render();toast('Alarms re-armed')};
 $('expBtn').onclick=exportCSV;$('clrBtn').onclick=()=>{logs.length=0;st('logCount','0 ROWS');toast('Buffer cleared')};
-$('resetSet').onclick=()=>{set=cp(DEF);store.set('mw_pro_cfg_v4',JSON.stringify(set));applySettings();render();toast('Defaults restored')};
+$('resetSet').onclick=()=>{set=cp(DEF);store.set('mw_pro_cfg_v5',JSON.stringify(set));applySettings();render();toast('Defaults restored')};
 $('myLoc').onclick=()=>{
   if(!hasGps||gpsLoc.lat==null)return toast('Waiting for GPS lock…');
   if(gpsLoc.alt!=null&&isFinite(gpsLoc.alt)){placeT(gpsLoc.lat,gpsLoc.lng,13,'My Live Location','My GPS','LIVE GPS SECTOR',gpsLoc.alt);applyAlt(gpsLoc.alt,'LIVE GPS ALT','±'+Math.round(gpsLoc.acc||5)+'m')}
@@ -1022,12 +1218,18 @@ $('myLoc').onclick=()=>{
 };
 $('fsBtn').onclick=()=>expand(!expanded);$('exitFs').onclick=()=>expand(false);
 $('centerT').onclick=()=>{if(map)map.setView([loc.lat,loc.lng],13)};
+$('soundBtn').onclick=()=>{
+  unlockAudio();
+  set.soundMode=(set.soundMode==='off')?'full':'off';
+  applySettings();
+  toast(set.soundMode==='off'?'Alert sound muted':'Alert sound enabled');
+  if(set.soundMode!=='off'){playWarnSound()}
+};
 $('themeBtn').onclick=()=>{
   const o=['dark','light','contrast'];const idx=o.indexOf(document.documentElement.dataset.theme);
   set.theme=o[(idx+1)%o.length];document.documentElement.dataset.theme=set.theme;$('themeSel').value=set.theme;toast('Theme: '+set.theme);
 };
 
-/* Boot */
 renderPresets();applySettings();updLocUI();applyAlt(300,'AUTO DETECT','GPS + TERRAIN DEM');
 acked.o2=false;suppressPopup(5000);
 render();startSim();requestAnimationFrame(anim);
